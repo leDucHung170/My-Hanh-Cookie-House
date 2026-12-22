@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+    <title>My Hanh Cookie House</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <!-- Order Model Overlay -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal">
+      <button class="close-btn" id="closeOrder">&times;</button>
+      <span class="subtitle">MAKE IT YOURS</span>
+      <h2>Customise Your Cookie</h2>
+      <p>Choose your favorite filling!</p>
+      <form id="cookieForm">
+        <label for="name">Your Name:</label>
+        <input id="name" name="customerName" type="text" />
+        <!-- Flavor -->
+        <h3>Choose your flavor</h3>
+        <div class="flavor-options">
+          <label class="filling-card">
+            <input type="radio" name="flavor" value="Classic" required />
+            <span>Classic</span>
+          </label>
+          <label class="filling-card">
+            <input
+              type="radio"
+              name="flavor"
+              value="Red Velvet Oreo"
+              required
+            />
+            <span>Red Velvet Oreo</span>
+          </label>
+          <label class="filling-card">
+            <input type="radio" name="flavor" value="S'mores" required />
+            <span>S'mores</span>
+          </label>
+        </div>
+        <!-- Topping -->
+        <h3>Choose your topping</h3>
+        <div class="topping-options">
+          <label class="filling-card">
+            <input type="checkbox" name="topping" value="Marshmallow" />
+            <span>Marshmallow +0.5k</span>
+          </label>
+          <label class="filling-card">
+            <input type="checkbox" name="topping" value="Oreo" />
+            <span>Oreo +1.5k</span>
+          </label>
+          <label class="filling-card">
+            <input type="checkbox" name="topping" value="Pretzel" />
+            <span>Pretzel +1k</span>
+          </label>
+          <label class="filling-card">
+            <input type="checkbox" name="topping" value="Almonds" />
+            <span>Almonds +2k</span>
+          </label>
+          <label class="filling-card">
+            <input type="checkbox" name="topping" value="Cashews" />
+            <span>Cashews +2k</span>
+          </label>
+          <label class="filling-card">
+            <input type="checkbox" name="topping" value="Kit Kat" />
+            <span>KitKat +8k</span>
+          </label>
+          <label class="filling-card">
+            <input type="checkbox" name="topping" value="White Chocolate Chip" />
+            <span>White Chocolate Chip +2k</span>
+          </label>
+          <label class="filling-card">
+            <input type="checkbox" name="topping" value="White Chocolate Drizzle" />
+            <span>White Chocolate Drizzle +3k</span>
+          </label>
+          <label class="filling-card">
+            <input type="checkbox" name="topping" value="Dark Chocolate Chip" />
+            <span>Dark Chocolate Chip +2k</span>
+          </label>
+          <label class="filling-card">
+            <input type="checkbox" name="topping" value="Dark Chocolate Drizzle" />
+            <span>Dark Chocolate Drizzle +3k</span>
+          </label>
+          <label class="filling-card">
+            <input type="checkbox" name="topping" value="Dried Cranberries" />
+            <span>Dried Cranberries +3k</span>
+          </label>
+          <label class="filling-card">
+            <input type="checkbox" name="topping" value="Dried Orange" />
+            <span>Dried Orange +3k</span>
+          </label>
+          <label class="filling-card">
+            <input type="checkbox" name="topping" value="Cadbury Dairy Milk" />
+            <span>Cadbury Dairy Milk +4k</span>
+          </label>
+        </div>
+        <!-- Stuffed filling -->
+         <h3>Stuffed Filling</h3>
+        <div class="filling-options">
+            <label class="filling-card">
+            <input type="radio" name="filling" value="Cream Cheese" />
+            <span>Cream Cheese +8k</span>
+          </label>
+          <label class="filling-card">
+            <input type="radio" name="filling" value="Marshmallow" />
+            <span>Marshmallow +1k</span>
+          </label>
+          <label class="filling-card">
+            <input type="radio" name="filling" value="Chocolate" />
+            <span>Chocolate +6k</span>
+          </label>
+        </div>
+        <!-- NOTE -->
+         <h3>Special request</h3>
+         <textarea id="note" placeholder="Any special requests?"></textarea>
+         <button type="submit" class="submit-btn">Confirm Order</button>
+      </form>
+    </div>
+  </div>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <a href="#" class="logo">My Hanh's Cookie</a>
+      <nav class="navbar">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#" id="order-btn" class="header-btn">Order Now</a>
+    </header>
+
+    <!-- Main -->
+    <main>
+      <section class="home" id="home">
+        <div class="home-content">
+          <span class="subtitle">HOMEMADE WITH LOVE</span>
+          <h1><span>Sweet</span> treats for you</h1>
+          <p>
+            These handmade cookies are crafted from carefully selected
+            ingredients, baked fresh daily, and infused with love in very single
+            bite.
+          </p>
+          <a href="#products" class="primary-btn"> Explore products → </a>
+        </div>
+        <div class="home-image">
+          <div class="circle-decoration"></div>
+          <img src="" alt="Handmade Cookies" />
+          <div class="floating-text">Freshly baked ♡</div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="features">
+        <div class="feature-card green">
+          <span class="feature-icon">♡</span>
+          <h3>Handmade</h3>
+          <p>
+            Crafting cakes by hand, with careful attention to every step of the
+            process.
+          </p>
+        </div>
+        <div class="feature-card pink">
+          <span class="feature-icon">🍪</span>
+          <h3>Fresh Cookies</h3>
+          <p>
+            The cakes are freshly baked to preserve their full, delicious
+            flavor.
+          </p>
+        </div>
+        <div class="feature-card green">
+          <span class="feature-icon">✿</span>
+          <h3>Natural Ingredients</h3>
+          <p>The ingredients are carefully selected</p>
+        </div>
+        <div class="feature-card pink">
+          <span class="feature-icon">♡</span>
+          <h3>Made With Love</h3>
+          <p>The dedication is embodied in every cake.</p>
+        </div>
+      </section>
+      <!-- About -->
+      <section class="about" id="about">
+        <div class="about-image">
+          <img src="" alt="My Hanh's Cookie House" />
+        </div>
+        <div class="about-content">
+          <span class="subtitle">OUR LITTLE STORY</span>
+          <h2>A touch of sweetness in life.</h2>
+          <p>
+            My Hanh's Cookie House was born out of a love for homemade cookies.
+            We believe that sometimes, even a small cookie is enough to make
+            your day a little more special.
+          </p>
+          <a href="#contact" class="primary-btn">Learn more →</a>
+        </div>
+      </section>
+      <!-- Products -->
+      <section class="products" id="products">
+        <div class="section-heading">
+          <span class="subtitle">OUR FAVORITES</span>
+          <h2>Well-loved cakes.</h2>
+          <p>A touch of crunch, a hint of sweetness.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <h3>New York Cookies</h3>
+            <p>Buttery and rich in cololate flavor.</p>
+            <span class="price">20.000đ / piece</span>
+            <a href="#products" class="primary-btn"> Explore products → </a>
+          </article>
+          <article class="product-card">
+            <h3>Butter Cookies</h3>
+            <p>Rich, buttery, and crispy.</p>
+            <span class="price">35.000đ / box</span>
+            <a href="#products" class="primary-btn"> Explore products → </a>
+          </article>
+          <article class="product-card">
+            <h3>Matcha Cookies</h3>
+            <p>A gentle matcha scent.</p>
+            <span class="price">45.000đ / hộp</span>
+            <a href="#products" class="primary-btn"> Explore products → </a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer id="contact">
+      <h2>My Hanh's Cookie House</h2>
+      <p>Sweet moments, homemade happiness.</p>
+      <p>Contact:</p>
+      <span>© 2026 My Hanh's Cookie House. All rights reserved.</span>
+    </footer>
+  </body>
+</html>
