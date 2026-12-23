@@ -4,7 +4,15 @@ const closeOrder = document.getElementById("closeOrder");
 const cookieForm = document.getElementById("cookieForm");
 const scriptURL =
   "https://script.google.com/macros/s/AKfycbyUSZirkGakRj26TgWIxF1l_foQJbHCIGPzBgjRbpNpEz6iZ1oH8_6G6ekvEJJxE7gz4A/exec";
+const confirmationModal = document.getElementById("confirmationModal");
+const receiptModal = document.getElementById("receiptModal");
 
+const backToShop = document.getElementById("continueShopping");
+const viewReceipt = document.getElementById("viewReceipt");
+const closeReceipt = document.getElementById("closeReceipt");
+const ContinueShopping = document.getElementById("continueShoppingBtn");
+let currentOrder = null;
+//   Event Listener
 orderBtn.addEventListener("click", () => {
     orderModal.classList.add("active")
 })
@@ -17,7 +25,24 @@ orderModal.addEventListener("click", (event) => {
         orderModal.classList.remove("active");
     }
 })
+backToShop.addEventListener("click", () => {
+    confirmationModal.classList.remove("active");
+})
+viewReceipt.addEventListener("click", () => {
+    if (!currentOrder) return;
 
+    document.getElementById("receiptCustomer").textContent = currentOrder.customer;
+    document.getElementById("receiptFlavor").textContent = currentOrder.flavor;
+    document.getElementById("receiptTopping").textContent = currentOrder.topping || "None";
+    document.getElementById("receiptFilling").textContent = currentOrder.filling;
+    document.getElementById("receiptNote").textContent = currentOrder.note ||"None";
+
+    confirmationModal.classList.remove("active");
+    receiptModal.classList.add("active");
+})
+closeReceipt.addEventListener("click", () => {
+    receiptModal.classList.remove("active");
+})
 cookieForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -47,9 +72,9 @@ cookieForm.addEventListener("submit", async (event) => {
         flavor: flavor.value,
         topping: toppings.join(", "),
         filling: filling.value,
-        note: document.getElementById("note").value
+        note: document.getElementById("note").value,
     };
-
+    currentOrder = order;
     const formData = new URLSearchParams(order);
     
     try {
@@ -61,10 +86,10 @@ cookieForm.addEventListener("submit", async (event) => {
             body: formData
         });
 
-        alert(
-            `Thank you for your order, ${customer.value}!`
-        );
         cookieForm.reset();
+        orderModal.classList.remove("active");
+        confirmationModal.classList.add("active");
+        console.log("Confirmation modal opened")
     } catch (error) {
         console.error(error);
         alert("Something went wrong!")

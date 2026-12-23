@@ -23,7 +23,7 @@
       <p>Choose your favorite filling!</p>
       <form id="cookieForm">
         <label for="name">Your Name:</label>
-        <input id="name" name="customerName" type="text" />
+        <input id="name" name="customerName" type="text" required/>
         <!-- Flavor -->
         <h3>Choose your flavor</h3>
         <div class="flavor-options">
@@ -117,13 +117,48 @@
             <span>Chocolate +6k</span>
           </label>
         </div>
+        <!-- Order Total -->
+          <div class="order-total">
+            <span>Total:</span>
+            <span id="orderTotal">0 VND</span>
+          </div>
         <!-- NOTE -->
          <h3>Special request</h3>
          <textarea id="note" placeholder="Any special requests?"></textarea>
          <button type="submit" class="submit-btn">Confirm Order</button>
+         
       </form>
     </div>
   </div>
+  <!-- Order Confirmation Modal -->
+   <div class="confirmation-overlay" id="confirmationModal">
+    <div class="confirmation-box">
+      <div class="success-icon">✓</div>
+      <h2>Order Received!</h2>
+      <p>Thank you for choosing My Hanh Cookie House.</p>
+      <div class="confirmation-buttons">
+        <button id="continueShopping">← Continue Shopping</button>
+        <button id="viewReceipt">View Receipt →</button>
+      </div>
+    </div>
+   </div>
+   <!-- Receipt Modal -->
+   <div class="receipt-overlay" id="receiptModal">
+    <div class="receipt-box">
+      <button id="closeReceipt" class="close-receipt-btn">&times;</button>
+      <h2>My Hanh Cookie House</h2>
+      <p class="receipt-subtitle">Order Receipt</p>
+      <div class="receipt-details">
+        <p>Customer: <span id="receiptCustomer"></span></p>
+        <p>Flavor: <span id="receiptFlavor"></span></p>
+        <p>Topping: <span id="receiptTopping"></span></p>
+        <p>Stuffed Filling: <span id="receiptFilling"></span></p>
+        <p>Note: <span id="receiptNote"></span></p>
+        <p>Price: <span id="receiptPrice"></span></p>
+      </div>
+      <button id="continueShoppingBtn">Continue Shopping →</button>
+    </div>
+   </div>
   <body>
     <!-- Header -->
     <header class="header">
