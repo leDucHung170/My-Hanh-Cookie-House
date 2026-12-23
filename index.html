@@ -103,17 +103,17 @@
         </div>
         <!-- Stuffed filling -->
          <h3>Stuffed Filling</h3>
-        <div class="filling-options">
+        <div class="filling-options" id="filling-options">
             <label class="filling-card">
-            <input type="radio" name="filling" value="Cream Cheese" />
+            <input type="checkbox" name="filling" value="Cream Cheese" />
             <span>Cream Cheese +8k</span>
           </label>
           <label class="filling-card">
-            <input type="radio" name="filling" value="Marshmallow" />
+            <input type="checkbox" name="filling" value="Marshmallow" />
             <span>Marshmallow +1k</span>
           </label>
           <label class="filling-card">
-            <input type="radio" name="filling" value="Chocolate" />
+            <input type="checkbox" name="filling" value="Chocolate" />
             <span>Chocolate +6k</span>
           </label>
         </div>
@@ -154,7 +154,10 @@
         <p>Topping: <span id="receiptTopping"></span></p>
         <p>Stuffed Filling: <span id="receiptFilling"></span></p>
         <p>Note: <span id="receiptNote"></span></p>
-        <p>Price: <span id="receiptPrice"></span></p>
+        <div class="receipt-total">
+          <span>Total:</span>
+          <span id="receiptTotal">0 VND</span>
+        </div>
       </div>
       <button id="continueShoppingBtn">Continue Shopping →</button>
     </div>

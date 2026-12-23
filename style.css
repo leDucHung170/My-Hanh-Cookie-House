@@ -509,7 +509,8 @@ footer span {
 }
 .order-total {
   display: flex;
-  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
 }
 .order-total span {
   font-size: 23px;
@@ -593,6 +594,17 @@ footer span {
 #viewReceipt:hover {
   background: #44796b;
   color: rgb(226, 155, 155);
+}
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.receipt-total span {
+  font-size: 23px;
+  font-weight: 600;
+  margin: 25px 0 15px;
+  color: #5ba995;
 }
 /* Receipt Modal */
 .receipt-overlay {
